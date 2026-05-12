@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Watsons Online Mock System</title><style>
+:root{--green:#009b77;--mint:#dff7ef;--dark:#10352d;--text:#22312f;--muted:#6b7b78;--light:#f5fbf8;--white:#fff;--border:#dbe7e2;--pink:#ff6f91;--orange:#ffb347;--red:#d93025}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text)}a{text-decoration:none;color:inherit}img{max-width:100%;display:block}.top{background:var(--green);color:white;padding:8px 7%;display:flex;justify-content:space-between;gap:20px;font-size:13px}.header{position:sticky;top:0;z-index:20;background:white;padding:14px 7%;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--border)}.logo{display:flex;align-items:center;gap:10px;min-width:210px}.logoMark{width:54px;height:54px;background:linear-gradient(135deg,var(--green),#04b88b);border-radius:14px;color:white;display:grid;place-items:center;font-weight:900;font-size:24px;box-shadow:0 10px 22px rgba(0,155,119,.22)}.logo h1{font-size:19px;color:var(--green);line-height:1}.logo p{font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;letter-spacing:.8px}.search{flex:1;display:flex;border:2px solid var(--green);border-radius:999px;overflow:hidden;height:45px;background:white}.search input{flex:1;border:0;outline:0;padding:0 18px}.search button{width:105px;border:0;background:var(--green);color:white;font-weight:900}.actions{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800}.bag{background:var(--mint);color:var(--green);padding:10px 14px;border-radius:999px}.logout{border:0;background:none;color:var(--red);font-weight:900;cursor:pointer}.nav{background:white;padding:12px 7%;display:flex;gap:22px;overflow:auto;border-bottom:1px solid var(--border);font-weight:800;font-size:14px}.nav a{color:var(--dark);white-space:nowrap}.hero{padding:55px 7%;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:linear-gradient(130deg,#e9fff7,#ffffff)}.hero h2{font-size:52px;line-height:1.05;color:var(--dark);margin:14px 0}.hero p{font-size:18px;color:var(--muted);line-height:1.6;max-width:650px}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:8px 13px;border-radius:999px;font-weight:900;font-size:13px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;border:0;border-radius:999px;padding:13px 18px;font-weight:900;cursor:pointer}.btnGreen{background:var(--green);color:white}.btnWhite{background:white;color:var(--green);border:1px solid var(--border)}.btnPink{background:var(--pink);color:white}.heroCard{background:white;border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(16,53,45,.14)}.heroCard img{height:310px;width:100%;object-fit:cover}.heroCard div{padding:22px}.section{padding:42px 7%}.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.sectionHead h3,.pageHead h2{color:var(--dark);font-size:32px}.view{color:var(--green);font-weight:900}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{background:white;border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 7px 22px rgba(16,53,45,.07)}.cardImg{height:185px;width:100%;object-fit:cover;background:#eef7f3}.cardBody{padding:16px}.brand{color:var(--green);font-weight:900;font-size:13px}.muted{color:var(--muted);font-size:14px}.price{font-size:22px;color:var(--green);font-weight:900;margin:12px 0}.deal{display:inline-block;background:#fff1f2;color:#be123c;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900;margin-top:8px}.rx{display:inline-block;background:#fee2e2;color:#991b1b;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:900;margin-left:6px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.flowItem{background:white;border:1px solid var(--border);border-radius:20px;padding:20px}.flowIcon{width:42px;height:42px;background:var(--mint);color:var(--green);border-radius:14px;display:grid;place-items:center;font-weight:900;margin-bottom:12px}.footer{background:#082b24;color:white;padding:28px 7%;margin-top:30px}.page{padding:38px 7%}.pageHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:16px}.layout{display:grid;grid-template-columns:1fr .72fr;gap:22px}.panel{background:white;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 8px 25px rgba(16,53,45,.07)}.panel h3{color:var(--dark);font-size:22px;margin-bottom:16px}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.group{margin-bottom:15px}.group label{display:block;font-weight:900;margin-bottom:7px;color:var(--dark)}.group input,.group textarea,.group select{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:15px;background:white}.group textarea{min-height:110px}.full{grid-column:1/-1}.alert{padding:12px 14px;border-radius:14px;margin-bottom:16px;font-weight:800}.success{background:#dcfce7;color:#166534}.error{background:#fee2e2;color:#991b1b}.empty{background:white;border:1px solid var(--border);border-radius:20px;padding:35px;text-align:center}.empty h3{font-size:26px;color:var(--dark);margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{padding:15px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}th{font-size:13px;text-transform:uppercase;color:var(--green);background:#f7fffc}.productLine{display:flex;gap:12px;align-items:center}.thumb{width:72px;height:64px;object-fit:cover;border-radius:12px}.qty{width:76px;border:1px solid var(--border);border-radius:10px;padding:9px}.smallBtn{border:0;border-radius:10px;background:var(--green);color:white;font-weight:900;padding:9px 12px;cursor:pointer}.remove{background:var(--red)}.summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px}.total{font-size:24px;color:var(--green);font-weight:900}.orderCard{background:white;border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:18px}.status{display:inline-block;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:999px;font-weight:900;font-size:12px}.loginWrap{min-height:100vh;display:grid;place-items:center;padding:32px;background:linear-gradient(135deg,#e9fff7,#ffffff)}.authCard{width:min(920px,100%);background:white;border:1px solid var(--border);border-radius:28px;display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;box-shadow:0 20px 55px rgba(16,53,45,.12)}.authAside{background:linear-gradient(135deg,var(--green),#06b98d);color:white;padding:36px}.authAside h1{font-size:38px;margin:12px 0}.authForm{padding:34px}.linkBox{text-align:center;margin-top:16px}.linkBox a{color:var(--green);font-weight:900}.categoryStrip{display:flex;gap:12px;overflow:auto;margin-bottom:20px}.categoryStrip a{background:white;border:1px solid var(--border);border-radius:999px;padding:10px 14px;font-weight:900;white-space:nowrap}.productHero{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}.productHero img{height:430px;width:100%;object-fit:cover;border-radius:24px;background:white;border:1px solid var(--border)}@media(max-width:950px){.hero,.grid,.flow,.layout,.productHero,.authCard{grid-template-columns:1fr}.header{flex-wrap:wrap}.search{order:3;flex-basis:100%}.top{display:none}.hero h2{font-size:37px}.formGrid{grid-template-columns:1fr}table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border-bottom:0}.summary,.pageHead{flex-wrap:wrap}.authAside{padding:24px}}
+</style></head>
+<body>
+<div class="top"><span>Watsons-style school demo • Health, beauty, and pharmacy shopping flow</span><span>Delivery • Click & Collect • My Orders</span></div>
+<header class="header">
+  <a href="/" class="logo"><span class="logoMark">W</span><span><h1>Watsons Online</h1><p>MOCK SYSTEM</p></span></a>
+  <form class="search" th:action="@{/products}" method="get"><input type="text" name="keyword" th:value="${keyword}" placeholder="Search vitamins, skincare, personal care..."><button>Search</button></form>
+  <nav class="actions">
+    <a th:if="${loggedInUser == null}" href="/login">Login</a>
+    <a th:if="${loggedInUser == null}" href="/signup">Sign Up</a>
+    <a th:if="${loggedInUser != null}" href="/dashboard" th:text="${loggedInUser.firstName}">Account</a>
+    <a href="/cart" class="bag">My Bag (<span th:text="${cartCount}">0</span>)</a>
+    <form th:if="${loggedInUser != null}" th:action="@{/logout}" method="post"><button class="logout" type="submit">Logout</button></form>
+  </nav>
+</header>
+<nav class="nav">
+  <a href="/products">All Products</a>
+  <a th:href="@{/products(category='Health')}">Health</a>
+  <a th:href="@{/products(category='Skincare')}">Skincare</a>
+  <a th:href="@{/products(category='Personal Care')}">Personal Care</a>
+  <a th:href="@{/products(category='Hair')}">Hair</a>
+  <a th:href="@{/products(category='Mom & Baby')}">Mom & Baby</a>
+  <a th:href="@{/products(category='Makeup')}">Makeup</a>
+  <a th:href="@{/products(category='Fragrance')}">Fragrance</a>
+  <a th:href="@{/products(category='Online Pharmacy')}">Online Pharmacy</a>
+</nav>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="pill">HEALTH + BEAUTY ONLINE SHOPPING DEMO</span>
+      <h2>Shop wellness essentials, beauty care, and pharmacy items online.</h2>
+      <p>This mock system follows a Watsons-style flow: user registration, session login, product browsing, My Bag, checkout, delivery or Click & Collect, and My Orders using MySQL.</p>
+      <div th:if="${success}" class="alert success" th:text="${success}"></div>
+      <div th:if="${error}" class="alert error" th:text="${error}"></div>
+      <div class="buttons"><a href="/products" class="btn btnGreen">Shop Now</a><a href="/signup" class="btn btnWhite">Create Account</a></div>
+    </div>
+    <div class="heroCard">
+      <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=1200&q=80" alt="Health and beauty items">
+      <div><h3>System Flow</h3><p class="muted">Landing → Register/Login → Dashboard → Catalog → Product Details → My Bag → Checkout → My Orders</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sectionHead"><h3>Featured Deals</h3><a href="/products" class="view">View All →</a></div>
+    <div class="grid">
+      <div class="card" th:each="product : ${featuredProducts}">
+        <img class="cardImg" th:src="${product.imageUrl}" alt="Product image">
+        <div class="cardBody">
+          <p class="brand" th:text="${product.brandName}">Brand</p>
+          <h4 th:text="${product.productName}">Product</h4>
+          <span class="deal" th:if="${product.dealLabel != null}" th:text="${product.dealLabel}">Deal</span>
+          <span class="rx" th:if="${product.prescriptionRequired}">Rx</span>
+          <p class="price">₱<span th:text="${product.price}">0.00</span></p>
+          <a class="btn btnGreen" th:href="@{/products/{id}(id=${product.productId})}">View Product</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sectionHead"><h3>Functional Modules</h3></div>
+    <div class="flow">
+      <div class="flowItem"><div class="flowIcon">1</div><h4>Customer Session</h4><p class="muted">Register and login using email/phone. HttpSession stores the logged-in user.</p></div>
+      <div class="flowItem"><div class="flowIcon">2</div><h4>Catalog</h4><p class="muted">Products are seeded and saved in the MySQL products table.</p></div>
+      <div class="flowItem"><div class="flowIcon">3</div><h4>My Bag</h4><p class="muted">Each cart item belongs to the logged-in customer.</p></div>
+      <div class="flowItem"><div class="flowIcon">4</div><h4>Checkout</h4><p class="muted">Orders and order items are saved, then the bag becomes empty.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">Watsons Online Mock System • Spring Boot + Thymeleaf + MySQL</footer>
+</body>
+</html>

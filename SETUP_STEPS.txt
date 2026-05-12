@@ -1,0 +1,49 @@
+WATSONS ONLINE MOCK SYSTEM - SETUP STEPS
+
+TECH STACK:
+- Java 17
+- Spring Boot
+- Thymeleaf
+- Spring Data JPA
+- MySQL / XAMPP
+- Gradle Wrapper
+- Session login using HttpSession
+
+DATABASE:
+1. Start MySQL in XAMPP.
+2. Open phpMyAdmin or MySQL command line.
+3. Create the database:
+
+   CREATE DATABASE watsons_online_db;
+
+4. Open src/main/resources/application.properties.
+5. If your MySQL root has a password, set it here:
+
+   spring.datasource.password=your_password
+
+   If your root has no password, leave it blank.
+
+RUNNING THE APP:
+Windows PowerShell:
+   cd path\to\watsons_online_project
+   .\gradlew.bat bootRun
+
+Mac/Linux terminal:
+   cd path/to/watsons_online_project
+   ./gradlew bootRun
+
+OPEN:
+   http://localhost:8080
+
+IMPORTANT FLOW:
+1. Register as customer.
+2. Login creates a session.
+3. Dashboard shows user and latest orders.
+4. Products are loaded from MySQL.
+5. Add products to My Bag.
+6. Checkout saves customer_orders and order_items.
+7. Cart clears after successful checkout.
+
+NOTES:
+- This is a school/demo system, not an official Watsons website.
+- Passwords are stored as plain text for demo simplicity. Use BCrypt before using in a real deployment.

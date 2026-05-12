@@ -1,0 +1,16 @@
+package com.example.demo.Repository;
+
+import com.example.demo.Model.CartItem;
+import com.example.demo.Model.Product;
+import com.example.demo.Model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+    List<CartItem> findByUser(User user);
+    Optional<CartItem> findByUserAndProduct(User user, Product product);
+    void deleteByUser(User user);
+    long countByUser(User user);
+}
